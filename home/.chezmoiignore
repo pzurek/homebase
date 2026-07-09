@@ -1,0 +1,12 @@
+{{/*
+  Exclude files that don't belong on this machine. This file is itself a template,
+  so you can gate by role or OS. Nothing is excluded by default.
+
+  Example — a config that should exist only on work machines:
+
+    {{ if ne .role "work" }}.config/work-only-tool{{ end }}
+
+  Example — skip a Linux-only file on macOS:
+
+    {{ if eq .chezmoi.os "darwin" }}.config/linux-thing{{ end }}
+*/}}

@@ -1,0 +1,3 @@
+# Non-secret, machine-independent values available to templates as {{ .key }}.
+# Add your own here. Per-machine answers (name/email/role) live in the generated
+# config from the init prompts, not in this file.

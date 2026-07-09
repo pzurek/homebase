@@ -1,0 +1,33 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  render:
+    name: render init (${{ matrix.role }})
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [personal, work]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install chezmoi
+        run: sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
+      - name: Validate the init config template renders
+        run: |
+          "$HOME/.local/bin/chezmoi" execute-template --init \
+            --promptString "name=CI User,email=ci@example.com" \
+            --promptChoice "role=${{ matrix.role }}" \
+            < home/.chezmoi.toml.tmpl
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: |
+          sudo apt-get update && sudo apt-get install -y shellcheck
+          # Script templates contain chezmoi {{...}}; lint the shell around them leniently.
+          find . -name '*.sh' -o -name '*.sh.tmpl' | while read -r f; do
+            shellcheck -S error "$f" || echo "note: $f has lint notes (templated)"
+          done

@@ -1,0 +1,20 @@
+{{/* Interactive init: asked once per machine, answers persisted to the generated config. */}}
+{{- $name  := promptStringOnce . "name"  "Full name" -}}
+{{- $email := promptStringOnce . "email" "Git email" -}}
+{{- $role  := promptChoiceOnce . "role"  "Machine role" (list "personal" "work") -}}
+
+encryption = "age"
+
+[age]
+    identity  = {{ (joinPath .chezmoi.homeDir ".config/chezmoi/key.txt") | quote }}
+    # Replace with YOUR age public key (`age-keygen` prints it). Safe to commit.
+    recipient = "age1REPLACE_WITH_YOUR_PUBLIC_KEY"
+
+[git]
+    autoCommit = true
+    autoPush   = true
+
+[data]
+    name  = {{ $name | quote }}
+    email = {{ $email | quote }}
+    role  = {{ $role | quote }}

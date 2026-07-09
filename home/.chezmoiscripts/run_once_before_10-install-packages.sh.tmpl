@@ -1,0 +1,21 @@
+#!/bin/sh
+# Runs once per machine, before the first apply. Installs the one hard dependency:
+# age (needed to decrypt your secrets). Add your own packages below as you like.
+set -eu
+
+{{ if eq .chezmoi.os "darwin" -}}
+if ! command -v brew >/dev/null 2>&1; then
+  echo "Installing Homebrew..."
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+command -v age >/dev/null 2>&1 || brew install age
+{{- else if eq .chezmoi.os "linux" -}}
+command -v age >/dev/null 2>&1 || echo "Install 'age' with your package manager (apt/dnf/pacman)."
+{{- end }}
+
+# age key check — decryption needs the private key present before apply.
+if [ ! -f "{{ .chezmoi.homeDir }}/.config/chezmoi/key.txt" ]; then
+  echo "WARNING: no age key at ~/.config/chezmoi/key.txt — encrypted files won't decrypt."
+  echo "  New key:      age-keygen -o ~/.config/chezmoi/key.txt"
+  echo "  Existing key: copy it here from another machine over a trusted channel."
+fi
