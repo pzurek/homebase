@@ -2,6 +2,18 @@ name: ci
 on: [push, pull_request]
 
 jobs:
+  sync:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+      - name: Install sync tools
+        run: |
+          brew install age chezmoi
+          bun install --frozen-lockfile --ignore-scripts
+      - run: bun run check
+      - run: bun test
+
   render:
     name: render init (${{ matrix.role }})
     strategy:
