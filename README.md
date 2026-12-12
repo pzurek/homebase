@@ -12,7 +12,7 @@ portable, secure, and synced.
 - **Self-configuring init** — one `chezmoi init` interviews you (name, email, machine role) and writes your per-machine config.
 - **Roles** — `personal` / `work` as a first-class primitive, so one repo can render different files per machine.
 - **Secrets done right** — [age](https://age-encryption.org/) encryption wired in. Secrets live as ciphertext in git and decrypt **non-interactively** on apply. No plaintext, ever.
-- **Near-live sync** — a launchd agent runs `chezmoi update` on a timer, so machines stay in sync through git (history + real merges), not manual copying.
+- **Optional sync**: Homebase syncs edits to managed files every ten minutes. It keeps both versions of a conflict and syncs the other files.
 - **Real files, not symlinks** — immune to apps that clobber symlinked configs when they save.
 - **CI** — validates the init template renders (for each role) and shellchecks the scripts on every push.
 
